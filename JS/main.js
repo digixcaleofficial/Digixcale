@@ -655,7 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// ================= GA4 PHONE CLICK TRACKING =================
+// ================= GA4 PHONE & WHATSAPP CLICK TRACKING =================
 document.addEventListener('click', (e) => {
     const link = e.target.closest('a');
     if (!link || typeof gtag !== 'function') return;
@@ -663,5 +663,7 @@ document.addEventListener('click', (e) => {
 
     if ((link.protocol || '').toLowerCase() === 'tel:') {
         gtag('event', 'phone_click', { link_url: link.href, page_path: location.pathname });
+    } else if ((link.hostname || '').toLowerCase().includes('wa.me')) {
+        gtag('event', 'whatsapp_click', { link_url: link.href, page_path: location.pathname });
     }
 });
