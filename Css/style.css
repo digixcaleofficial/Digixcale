@@ -3749,17 +3749,16 @@ header {
 /* Meta-ads Pune Style */
 
 /* =================================================================
-   GLOBAL DIGIXCALE GLASSMORPHISM ALERT POPUP
+   GLOBAL DIGIXCALE GLASSMORPHISM FORM & ALERT POPUP
    ================================================================= */
 .dx-alert-modal {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(5, 5, 16, 0.85);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(5, 5, 16, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: none;
     justify-content: center;
     align-items: center;
@@ -3777,51 +3776,140 @@ header {
 /* Alert Card */
 .dx-alert-card {
     position: relative;
-    background: #090a14;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px;
-    padding: 35px 30px;
-    max-width: 420px;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(14, 18, 34, 0.96) 0%, rgba(9, 10, 20, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
+    padding: 36px 30px 28px;
+    max-width: 450px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-    transform: scale(0.85) translateY(20px);
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.88), 0 0 40px rgba(0, 51, 102, 0.35);
+    transform: scale(0.88) translateY(22px);
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dx-alert-modal.active .dx-alert-card {
     transform: scale(1) translateY(0);
 }
 
+.dx-alert-glow {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 160px;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.28;
+    pointer-events: none;
+    z-index: 0;
+    background: var(--neon-glow);
+}
+
+.dx-alert-modal.type-error .dx-alert-glow {
+    background: #ff4757;
+}
+
+.dx-alert-modal.type-info .dx-alert-glow {
+    background: #00d2ff;
+}
+
+.dx-alert-card > *:not(.dx-alert-glow) {
+    position: relative;
+    z-index: 1;
+}
+
 /* Close Cross Button */
 .dx-alert-close {
     position: absolute;
     top: 16px;
-    right: 18px;
-    background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1.8rem;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.35rem;
     line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
+    z-index: 2;
 }
 
 .dx-alert-close:hover {
     color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
     transform: rotate(90deg);
+}
+
+/* Status Badge */
+.dx-alert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    background: rgba(0, 255, 136, 0.08);
+    border: 1px solid rgba(0, 255, 136, 0.45);
+    color: var(--neon-glow);
+}
+
+.dx-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon-glow);
+    box-shadow: 0 0 10px var(--neon-glow);
+    animation: dxPulseDot 1.8s infinite;
+}
+
+.dx-alert-modal.type-error .dx-alert-badge {
+    background: rgba(255, 71, 87, 0.1);
+    border-color: rgba(255, 71, 87, 0.5);
+    color: #ff6b81;
+}
+.dx-alert-modal.type-error .dx-badge-dot {
+    background: #ff4757;
+    box-shadow: 0 0 10px #ff4757;
+}
+
+.dx-alert-modal.type-info .dx-alert-badge {
+    background: rgba(0, 210, 255, 0.1);
+    border-color: rgba(0, 210, 255, 0.45);
+    color: #4ddfff;
+}
+.dx-alert-modal.type-info .dx-badge-dot {
+    background: #00d2ff;
+    box-shadow: 0 0 10px #00d2ff;
+}
+
+@keyframes dxPulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
 }
 
 /* Glowing Circle Icon */
 .dx-alert-icon-wrap {
-    width: 70px;
-    height: 70px;
-    margin: 0 auto 20px auto;
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 18px auto;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
+    font-size: 2rem;
     transition: all 0.3s ease;
 }
 
@@ -3830,10 +3918,12 @@ header {
     background: rgba(0, 255, 136, 0.1);
     border: 2px solid var(--neon-glow);
     color: var(--neon-glow);
-    box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+    box-shadow: 0 0 28px rgba(0, 255, 136, 0.38);
+    animation: dxPopIcon 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .dx-alert-modal.type-success .dx-alert-card {
-    border-color: rgba(76, 175, 80, 0.4);
+    border-color: rgba(0, 255, 136, 0.32);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.88), 0 0 36px rgba(76, 175, 80, 0.22);
 }
 
 /* Error Theme */
@@ -3841,7 +3931,7 @@ header {
     background: rgba(255, 71, 87, 0.1);
     border: 2px solid #ff4757;
     color: #ff4757;
-    box-shadow: 0 0 25px rgba(255, 71, 87, 0.4);
+    box-shadow: 0 0 28px rgba(255, 71, 87, 0.38);
 }
 .dx-alert-modal.type-error .dx-alert-card {
     border-color: rgba(255, 71, 87, 0.4);
@@ -3849,46 +3939,157 @@ header {
 
 /* Info Theme */
 .dx-alert-modal.type-info .dx-alert-icon-wrap {
-    background: rgba(0, 51, 102, 0.2);
+    background: rgba(0, 210, 255, 0.1);
     border: 2px solid #00d2ff;
     color: #00d2ff;
-    box-shadow: 0 0 25px rgba(0, 210, 255, 0.4);
+    box-shadow: 0 0 28px rgba(0, 210, 255, 0.35);
 }
 .dx-alert-modal.type-info .dx-alert-card {
-    border-color: rgba(0, 210, 255, 0.4);
+    border-color: rgba(0, 210, 255, 0.35);
+}
+
+@keyframes dxPopIcon {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
 }
 
 /* Title and Message */
 .dx-alert-body h3 {
-    font-size: 1.6rem;
+    font-size: 1.65rem;
     font-weight: 700;
     color: #ffffff;
     margin-bottom: 10px;
+    line-height: 1.25;
 }
 
 .dx-alert-body p {
     font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.75);
-    line-height: 1.55;
-    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.74);
+    line-height: 1.6;
+    margin-bottom: 16px;
 }
 
-/* Done / Action Button */
-.dx-alert-btn {
+/* Submitted Details Summary Chip */
+.dx-alert-meta {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 0 auto 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.dx-alert-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dx-alert-meta i {
+    color: var(--neon-glow);
+}
+
+/* Action Buttons Stack */
+.dx-alert-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dx-alert-wa-btn {
     width: 100%;
-    padding: 12px 25px;
+    padding: 13px 22px;
     border-radius: 50px;
-    background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
-    border: none;
-    color: #ffffff;
+    background: linear-gradient(90deg, #1ea852 0%, #25D366 100%);
+    color: #05160c;
+    text-decoration: none;
     font-weight: 700;
     font-size: 0.95rem;
-    cursor: pointer;
-    box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
     transition: all 0.3s ease;
 }
 
-.dx-alert-btn:hover {
-    box-shadow: 0 0 25px rgba(76, 175, 80, 0.6);
+.dx-alert-wa-btn i {
+    font-size: 1.15rem;
+}
+
+.dx-alert-wa-btn:hover {
     transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.52);
+    filter: brightness(1.06);
+}
+
+/* Secondary Done Button */
+.dx-alert-btn {
+    width: 100%;
+    padding: 11px 22px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.dx-alert-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--neon-glow);
+    color: #ffffff;
+}
+
+.dx-alert-trust {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 14px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.dx-alert-trust i {
+    color: var(--neon-glow);
+}
+
+/* Form Submit Button Loading State */
+.submit-btn.is-loading,
+.lead-submit-btn.is-loading {
+    opacity: 0.78;
+    cursor: wait;
+    pointer-events: none;
+}
+
+.dx-btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: dxSpin 0.75s linear infinite;
+}
+
+@keyframes dxSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+    .dx-alert-card {
+        padding: 30px 20px 24px;
+        border-radius: 22px;
+    }
+    .dx-alert-body h3 {
+        font-size: 1.42rem;
+    }
 }

@@ -1,21 +1,40 @@
-<!-- GLOBAL DIGIXCALE TOAST / MODAL ALERT -->
-<div id="dxGlobalAlert" class="dx-alert-modal">
-    <div class="dx-alert-card">
+<!-- GLOBAL DIGIXCALE FORM CONFIRMATION & ALERT POPUP -->
+<div id="dxGlobalAlert" class="dx-alert-modal" role="dialog" aria-modal="true" aria-labelledby="dxAlertTitle" aria-hidden="true">
+    <div class="dx-alert-card" onclick="event.stopPropagation()">
+        <div class="dx-alert-glow"></div>
+
         <!-- Close button -->
-        <button class="dx-alert-close" onclick="closeAlert()">&times;</button>
-        
+        <button type="button" class="dx-alert-close" aria-label="Close popup" onclick="closeAlert()">&times;</button>
+
+        <!-- Status Badge -->
+        <div class="dx-alert-badge" id="dxAlertBadge">
+            <span class="dx-badge-dot"></span>
+            <span id="dxAlertBadgeText">REQUEST RECEIVED</span>
+        </div>
+
         <!-- Glowing Icon -->
         <div class="dx-alert-icon-wrap" id="dxAlertIconWrap">
-            <i id="dxAlertIcon" class="fa-solid fa-check"></i>
+            <i id="dxAlertIcon" class="fa-solid fa-circle-check"></i>
         </div>
 
         <!-- Text Content -->
         <div class="dx-alert-body">
-            <h3 id="dxAlertTitle">Success!</h3>
-            <p id="dxAlertMessage">Your request has been submitted successfully.</p>
+            <h3 id="dxAlertTitle">Thank You!</h3>
+            <p id="dxAlertMessage">Your request has been submitted successfully. Our team will reach out shortly.</p>
+            <div class="dx-alert-meta" id="dxAlertMeta" style="display: none;"></div>
         </div>
 
-        <!-- Action Button -->
-        <button class="dx-alert-btn" onclick="closeAlert()">Done</button>
+        <!-- Action Buttons -->
+        <div class="dx-alert-actions">
+            <a id="dxAlertWhatsappBtn" class="dx-alert-wa-btn" href="https://wa.me/+918262878500" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span id="dxAlertWhatsappLabel">Chat on WhatsApp</span>
+            </a>
+            <button type="button" class="dx-alert-btn" id="dxAlertDoneBtn" onclick="closeAlert()">Done</button>
+        </div>
+
+        <p class="dx-alert-trust" id="dxAlertTrust">
+            <i class="fa-solid fa-bolt"></i> Fastest response on WhatsApp • Typically under 2 hours
+        </p>
     </div>
 </div>
