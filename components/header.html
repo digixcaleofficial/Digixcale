@@ -1,19 +1,44 @@
 <header>
     <div class="head-con">
-        <a href="/" class="logo"><img src="../Media/logos/digixcalelogo.png"></a>
-        <nav id="nav-menu" class="nav-list">
-            <div class="nav-close" id="nav-close">
+        <a href="/" class="logo"><img src="/Media/logos/digixcalelogo.png" alt="DigiXcale Logo"></a>
+        <nav id="nav-menu" class="nav-list" aria-label="Primary Navigation">
+            <div class="nav-close" id="nav-close" aria-label="Close menu">
                 <i class="fa-solid fa-xmark"></i>
             </div>
 
             <a href="/" class="menu menu-active" style="--i:1;">Home</a>
             <a href="/services.html" class="menu" style="--i:2;">Services</a>
+
+            <div class="nav-dropdown" id="work-dropdown">
+                <button type="button" class="menu nav-drop-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="work-dropdown-menu">
+                    Work <i class="fa-solid fa-chevron-down nav-drop-caret" aria-hidden="true"></i>
+                </button>
+                <div class="nav-dropdown-menu" id="work-dropdown-menu" role="menu">
+                    <a href="/case-studies/" class="nav-drop-item" role="menuitem">
+                        <span class="nav-drop-title">Case Studies</span>
+                        <span class="nav-drop-sub">Verified reports &amp; ad breakdowns</span>
+                    </a>
+                    <a href="https://portfolio.digixcale.com/meta-ads.html" class="nav-drop-item" role="menuitem" target="_blank" rel="noopener">
+                        <span class="nav-drop-title">Meta Ads Vault <i class="fa-solid fa-arrow-up-right-from-square nav-drop-ext" aria-hidden="true"></i></span>
+                        <span class="nav-drop-sub">Client reports &amp; ad proof</span>
+                    </a>
+                    <a href="https://portfolio.digixcale.com/video-editing.html" class="nav-drop-item" role="menuitem" target="_blank" rel="noopener">
+                        <span class="nav-drop-title">Video Editing Vault <i class="fa-solid fa-arrow-up-right-from-square nav-drop-ext" aria-hidden="true"></i></span>
+                        <span class="nav-drop-sub">Reels, ads &amp; commercial edits</span>
+                    </a>
+                    <a href="https://portfolio.digixcale.com/web-development.html" class="nav-drop-item" role="menuitem" target="_blank" rel="noopener">
+                        <span class="nav-drop-title">Web Development <i class="fa-solid fa-arrow-up-right-from-square nav-drop-ext" aria-hidden="true"></i></span>
+                        <span class="nav-drop-sub">SEO sites &amp; lead portals</span>
+                    </a>
+                </div>
+            </div>
+
             <a href="/whyus.html" class="menu" style="--i:3;">Why Us</a>
             <a href="/about.html" class="menu" style="--i:4;">About Us</a>
             <a href="/contact.html" class="menu" style="--i:5;">Get In Touch</a>
         </nav>
         <a href="/contact.html" class="head-btn">Start Scaling</a>
-        <div class="bar nav-toggle" id="nav-toggle">
+        <div class="bar nav-toggle" id="nav-toggle" aria-label="Open menu">
             <i class="fa-solid fa-bars"></i>
         </div>
     </div>

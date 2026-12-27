@@ -2,7 +2,7 @@ const DX_WA_BASE = "https://wa.me/+918262878500";
 
 async function loadComponents() {
     try {
-        const basePath = './';
+        const basePath = '/';
 
         // --- Load Header ---
         const headerPlaceholder = document.getElementById('header-placeholder');
@@ -100,11 +100,13 @@ function bindAlertEvents() {
     });
 }
 
-// Mobile Menu Toggle
+// Mobile Menu Toggle & Work Dropdown
 function initMobileMenu() {
     const navMenu = document.getElementById('nav-menu');
     const navToggle = document.getElementById('nav-toggle');
     const navClose = document.getElementById('nav-close');
+    const workDropdown = document.getElementById('work-dropdown');
+    const workToggle = workDropdown ? workDropdown.querySelector('.nav-drop-toggle') : null;
 
     if (navToggle && navMenu) {
         navToggle.addEventListener('click', () => {
@@ -120,28 +122,59 @@ function initMobileMenu() {
         });
     }
 
-    const navLinks = document.querySelectorAll('.menu');
+    if (workDropdown && workToggle) {
+        workToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = workDropdown.classList.toggle('is-open');
+            workToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!workDropdown.contains(e.target)) {
+                workDropdown.classList.remove('is-open');
+                workToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    const navLinks = document.querySelectorAll('a.menu, .nav-drop-item');
     navLinks.forEach(n => n.addEventListener('click', () => {
         if (navMenu) navMenu.classList.remove('show-menu');
+        if (navToggle) navToggle.style.display = 'block';
+        if (workDropdown && workToggle) {
+            workDropdown.classList.remove('is-open');
+            workToggle.setAttribute('aria-expanded', 'false');
+        }
     }));
 }
 
 // Active Nav Link Highlighter
 function setActiveLink() {
-    let currentPage = window.location.pathname.split("/").pop();
+    const path = window.location.pathname;
+    let currentPage = path.split("/").pop();
     if (currentPage === "") currentPage = "index.html";
 
-    const navLinks = document.querySelectorAll('.menu');
+    const navLinks = document.querySelectorAll('a.menu');
     navLinks.forEach(link => {
         link.classList.remove('menu-active');
         const linkHref = link.getAttribute('href');
 
-        if (linkHref && linkHref.includes(currentPage)) {
+        if (linkHref && linkHref !== "/" && path.includes(linkHref.replace('.html', ''))) {
             link.classList.add('menu-active');
-        } else if ((currentPage === "index.html" || currentPage === "") && (linkHref === "/" || linkHref.includes("index.html"))) {
+        } else if ((path === "/" || path.endsWith("/index.html")) && !path.includes('/case-studies') && linkHref === "/") {
             link.classList.add('menu-active');
         }
     });
+
+    const workToggle = document.querySelector('.nav-drop-toggle');
+    if (workToggle) {
+        if (path.includes('/case-studies')) {
+            workToggle.classList.add('menu-active');
+        } else {
+            workToggle.classList.remove('menu-active');
+        }
+    }
 }
 
 // Main Portfolio Tab Switcher
