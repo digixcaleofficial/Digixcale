@@ -4975,3 +4975,45 @@ header,
         padding-right: 20px;
     }
 }
+
+/* --- Hub-and-Spoke Service & Case Study Inline Links --- */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 18px;
+    color: var(--neon-glow);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.service-card-link:hover {
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.case-study-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--neon-glow);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.case-study-inline-link:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+}
